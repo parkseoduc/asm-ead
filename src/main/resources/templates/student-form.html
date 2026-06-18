@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Student</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<main class="page narrow">
+    <section class="form-header">
+        <a class="back-link" th:href="@{/}">Back</a>
+        <h1>Add Student</h1>
+    </section>
+
+    <form class="form" th:action="@{/students}" th:object="${student}" method="post">
+        <label>
+            Student Code
+            <input type="text" th:field="*{studentCode}" required maxlength="20" placeholder="2007A10">
+        </label>
+        <label>
+            Full Name
+            <input type="text" th:field="*{fullName}" required maxlength="100" placeholder="Nguyen Van A">
+        </label>
+        <label>
+            Address
+            <input type="text" th:field="*{address}" maxlength="255" placeholder="Ha Noi">
+        </label>
+        <button class="button button-dark" type="submit">Save Student</button>
+    </form>
+</main>
+</body>
+</html>

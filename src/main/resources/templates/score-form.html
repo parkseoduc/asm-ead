@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Score</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<main class="page narrow">
+    <section class="form-header">
+        <a class="back-link" th:href="@{/}">Back</a>
+        <h1>Add Score</h1>
+    </section>
+
+    <form class="form" th:action="@{/scores}" th:object="${scoreForm}" method="post">
+        <label>
+            Student
+            <select th:field="*{studentId}" required>
+                <option value="">Choose student</option>
+                <option th:each="student : ${students}"
+                        th:value="${student.studentId}"
+                        th:text="${student.studentCode + ' - ' + student.fullName}">
+                    2007A10 - Nguyen Van A
+                </option>
+            </select>
+        </label>
+        <label>
+            Subject
+            <select th:field="*{subjectId}" required>
+                <option value="">Choose subject</option>
+                <option th:each="subject : ${subjects}"
+                        th:value="${subject.subjectId}"
+                        th:text="${subject.subjectCode + ' - ' + subject.subjectName}">
+                    JAVA - Java Programming
+                </option>
+            </select>
+        </label>
+        <label>
+            Score 1
+            <input type="number" th:field="*{score1}" min="0" max="10" step="0.01" required placeholder="8.50">
+        </label>
+        <label>
+            Score 2
+            <input type="number" th:field="*{score2}" min="0" max="10" step="0.01" required placeholder="7.00">
+        </label>
+        <button class="button button-dark" type="submit">Save Score</button>
+    </form>
+</main>
+</body>
+</html>

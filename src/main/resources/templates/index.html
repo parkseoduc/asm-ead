@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Information System</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<main class="page">
+    <section class="topbar">
+        <div>
+            <p class="eyebrow">Hanoi University of Science and Technology</p>
+            <h1>Student Information System</h1>
+        </div>
+        <div class="actions">
+            <a class="button" th:href="@{/students/new}">+ Student</a>
+            <a class="button button-dark" th:href="@{/scores/new}">+ Score</a>
+        </div>
+    </section>
+
+    <section class="table-section">
+        <table>
+            <thead>
+            <tr>
+                <th>Student Code</th>
+                <th>Full Name</th>
+                <th>Address</th>
+                <th>Subject</th>
+                <th>Credit</th>
+                <th>Score 1</th>
+                <th>Score 2</th>
+                <th>Final Score</th>
+                <th>Grade</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:if="${#lists.isEmpty(scoreRows)}">
+                <td colspan="9" class="empty">No student score has been added.</td>
+            </tr>
+            <tr th:each="row : ${scoreRows}">
+                <td th:text="${row.studentCode()}">2007A10</td>
+                <td th:text="${row.fullName()}">Nguyen Van A</td>
+                <td th:text="${row.address()}">Ha Noi</td>
+                <td>
+                    <strong th:text="${row.subjectCode()}">JAVA</strong>
+                    <span th:text="${row.subjectName()}">Java Programming</span>
+                </td>
+                <td th:text="${row.credit()}">4</td>
+                <td th:text="${row.score1()}">8.50</td>
+                <td th:text="${row.score2()}">7.00</td>
+                <td th:text="${row.finalScore()}">7.45</td>
+                <td><span class="grade" th:text="${row.grade()}">B</span></td>
+            </tr>
+            </tbody>
+        </table>
+    </section>
+</main>
+</body>
+</html>
